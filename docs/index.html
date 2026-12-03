@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool Xuất Bài Thi - Đề 03 (De03 Web)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="appTitle">
+      <header class="card-header">
+        <span class="badge">ĐỀ 03 • LTWin WinForms EF6</span>
+        <h1 id="appTitle">XUẤT THƯ MỤC &amp; FILE ZIP BÀI THI</h1>
+        <p class="subtitle">
+          Tạo gói bài thi đã đổi tên thư mục chuẩn nộp bài, chạy được ngay khi mở bằng Visual Studio trên máy khác.
+        </p>
+      </header>
+
+      <form id="exportForm" class="form" novalidate>
+        <div class="field">
+          <label for="folderName">Tên thư mục chính (bài nộp)</label>
+          <input
+            type="text"
+            id="folderName"
+            name="folderName"
+            value="HoangTrongTin_23000063"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <p class="hint" id="folderPreview">
+            Sẽ tạo: <code>HoangTrongTin_23000063/De03.sln</code> và <code>HoangTrongTin_23000063.zip</code>
+          </p>
+          <p class="error-text" id="folderError" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="sqlPreset">Cấu hình SQL Server trong <code>App.config</code></label>
+          <select id="sqlPreset" name="sqlPreset">
+            <option value="auto" selected>Tự động phát hiện khi chạy Visual Studio (Khuyên dùng)</option>
+            <option value=".\SQLEXPRESS">.\SQLEXPRESS (SQL Server Express)</option>
+            <option value="(localdb)\MSSQLLocalDB">(localdb)\MSSQLLocalDB (Visual Studio LocalDB)</option>
+            <option value=".">. (SQL Server Default Instance)</option>
+            <option value="custom">Nhập tên SQL Server khác...</option>
+          </select>
+          <input
+            type="text"
+            id="customSqlServer"
+            name="customSqlServer"
+            placeholder="Ví dụ: .\MSSQLSERVER01 hoặc DESKTOP-ABC\SQLEXPRESS"
+            autocomplete="off"
+            spellcheck="false"
+            hidden
+          />
+          <p class="hint">
+            Project <code>De03</code> đã tích hợp <strong>DatabaseBootstrapper</strong>: khi mở Visual Studio chạy (F5), ứng dụng sẽ tự dò SQL Server / LocalDB trên máy, tự tạo DB <code>QLSach_ThiWinform_2026</code> và nạp dữ liệu mẫu.
+          </p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="btnDownloadZip" class="btn btn-primary">
+            Xuất &amp; Tải file ZIP (.zip)
+          </button>
+          <button type="button" id="btnExportDir" class="btn btn-secondary">
+            Xuất thẳng vào thư mục (Chrome/Edge)
+          </button>
+        </div>
+
+        <div class="progress-wrap" aria-live="polite">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+          <p class="status-text" id="statusText">
+            Sẵn sàng. Nhập tên thư mục và bấm "Xuất &amp; Tải file ZIP".
+          </p>
+        </div>
+      </form>
+
+      <section class="guide">
+        <h2>Hướng dẫn chạy bài trên máy mới</h2>
+        <ol>
+          <li>Bấm <strong>Xuất &amp; Tải file ZIP</strong> để tải file <code>&lt;TenThuMuc&gt;.zip</code> (hoặc dùng <strong>Xuất thẳng vào thư mục</strong> trên Chrome/Edge).</li>
+          <li>Giải nén file <code>.zip</code> vừa tải (nếu tải ZIP) để có thư mục <code>&lt;TenThuMuc&gt;</code>.</li>
+          <li>Mở <code>&lt;TenThuMuc&gt;\De03.sln</code> bằng <strong>Visual Studio</strong> và nhấn <strong>Start (F5)</strong>. Cơ sở dữ liệu <code>QLSach_ThiWinform_2026</code> sẽ tự động kết nối và khởi tạo.</li>
+        </ol>
+
+        <div class="extras">
+          <button type="button" id="btnDownloadSql" class="link-btn">
+            Tải riêng script SQL (QLSach_ThiWinform_2026.sql)
+          </button>
+          <a id="linkDesktopTool" class="link-btn" href="#" target="_blank" rel="noopener" hidden>
+            Tải Tool Windows (.exe) từ GitHub
+          </a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

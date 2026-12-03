@@ -1,0 +1,12 @@
+# Build outputs
+De03/bin/
+De03/obj/
+ToolSource/bin/
+ToolSource/obj/
+ToolSource/De03Payload.zip
+
+# Visual Studio / user files
+.vs/
+*.user
+*.suo
+*.sln.docstates
